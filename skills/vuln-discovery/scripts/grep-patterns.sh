@@ -73,7 +73,7 @@ INCLUDES=$(include_args)
 
 run() {
   if [[ "$SEARCHER" == "rg" ]]; then
-    eval rg -n "$INCLUDES" -- "'$1'" "$ROOT" 2>/dev/null || true
+    eval rg -n --hidden --glob "'!.git'" "$INCLUDES" -- "'$1'" "$ROOT" 2>/dev/null || true
   else
     eval grep -rn -E "$INCLUDES" "'$1'" "$ROOT" 2>/dev/null || true
   fi
@@ -243,6 +243,15 @@ if should_run "cicd"; then
 
   echo "--- Secrets in logs ---"
   run 'echo.*\$\{\{\s*secrets\.'
+
+  echo "--- Cache writes and OIDC ---"
+  run 'cache-mode:\s*(write|write-only)|id-token:\s*write'
+
+  echo "--- Install scripts and unpinned package runners ---"
+  run '"(preinstall|install|postinstall|prepare)"\s*:|npx\s+(-y|--yes)\s|uvx\s|pipx\s+run\s'
+
+  echo "--- Registry config (dependency confusion) ---"
+  run 'extra-index-url|index-strategy|:registry\s*='
 fi
 
 # --- Resource exhaustion ---

@@ -36,6 +36,7 @@ Canonical IDs and short descriptions for vulnerability discovery. Use these IDs 
 | `jwt-session-issues` | JWT / session issues | CWE-345 | JWT signature bypass (`alg=none`), weak secret, missing audience/issuer verification, insecure cookie/session handling. |
 | `vulnerable-components` | Vulnerable components | CWE-1395 | Stale dependencies with known CVEs, unpinned actions, missing lockfile integrity. |
 | `software-data-integrity` | Software / data integrity | CWE-494 | Unsafe update/download behavior, untrusted code inclusion, unsafe CI/CD triggers, artifact poisoning. |
+| `dependency-confusion` | Dependency confusion | CWE-427 | Internal package names a public registry can also serve (pip `--extra-index-url`, unscoped npm names, unfiltered Maven/Gradle/NuGet sources); integrity, not age, so rule 10 does not apply. |
 | `cors-misconfiguration` | CORS misconfiguration | CWE-942 | Overly permissive `Access-Control-Allow-Origin`, reflecting arbitrary origins, allowing credentials with wildcards. |
 | `graphql-overexposure` | GraphQL overexposure | CWE-200 | Missing query depth/complexity limits, introspection enabled in production, authorization missing on resolvers. |
 
@@ -121,6 +122,7 @@ Canonical IDs and short descriptions for vulnerability discovery. Use these IDs 
 - "jwt", "session", "token bypass", "alg none" -> `jwt-session-issues`
 - "outdated", "vulnerable dependency", "cve", "supply chain" -> `vulnerable-components`
 - "integrity", "software integrity", "software-integrity", "artifact poisoning", "unsafe trigger" -> `software-data-integrity`
+- "dependency confusion", "namespace confusion", "substitution attack", "extra-index-url" -> `dependency-confusion`
 - "cors" -> `cors-misconfiguration`
 - "graphql" -> `graphql-overexposure`
 - "k8s rbac", "rbac misconfiguration", "clusterrole", "overpermissive rbac" -> `k8s-rbac-misconfig`
@@ -191,41 +193,42 @@ When user specifies "ALL", check for these IDs in order. Domain-specific classes
 28. `resource-exhaustion`
 29. `vulnerable-components`
 30. `software-data-integrity`
-31. `graphql-overexposure`
+31. `dependency-confusion`
+32. `graphql-overexposure`
 
 ### Prototype pollution (JS/TS only)
-32. `prototype-pollution`
+33. `prototype-pollution`
 
 ### Kubernetes and cloud-native (checked when K8s manifests, Helm charts, or operator code is present)
-33. `k8s-rbac-misconfig`
-34. `k8s-pod-security`
-35. `k8s-network-exposure`
-36. `unsafe-volume-mount`
-37. `container-misconfig`
+34. `k8s-rbac-misconfig`
+35. `k8s-pod-security`
+36. `k8s-network-exposure`
+37. `unsafe-volume-mount`
+38. `container-misconfig`
 
 ### IaC (checked when Terraform/HCL or Dockerfile files are present)
-38. `iac-misconfig`
+39. `iac-misconfig`
 
 ### Oracle Database (checked when PL/SQL, SQL*Plus scripts, ORDS config, or Oracle DB connection code is present)
-39. `oracle-db-misconfig`
+40. `oracle-db-misconfig`
 
 ### Default credentials (always checked)
-40. `default-credentials`
+41. `default-credentials`
 
 ### Operator and trust-boundary (checked when K8s operator code or multi-tenant service code is present)
-41. `confused-deputy`
-42. `toctou`
-43. `privilege-escalation`
+42. `confused-deputy`
+43. `toctou`
+44. `privilege-escalation`
 
 ### AI/ML (checked when ML framework imports or LLM API calls are present)
-44. `ml-model-integrity`
-45. `prompt-injection`
+45. `ml-model-integrity`
+46. `prompt-injection`
 
 ### Memory safety (C/C++/Rust only)
-46. `buffer-overflow`
-47. `out-of-bounds-write`
-48. `out-of-bounds-read`
-49. `use-after-free`
-50. `integer-overflow`
-51. `format-string`
-52. `rust-unsafe`
+47. `buffer-overflow`
+48. `out-of-bounds-write`
+49. `out-of-bounds-read`
+50. `use-after-free`
+51. `integer-overflow`
+52. `format-string`
+53. `rust-unsafe`

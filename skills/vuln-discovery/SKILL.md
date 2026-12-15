@@ -33,7 +33,7 @@ Java, Python, Go, C#, PHP, Ruby, JavaScript, TypeScript, C/C++, Kotlin, Rust, Gi
    - Expression Language injection (OGNL / SpEL / JSP EL / ADF EL / JEXL / MVEL / Camel Simple): [references/patterns-el-injection.md](references/patterns-el-injection.md)
    - Access control patterns: [references/patterns-access-control.md](references/patterns-access-control.md)
    - Memory safety (C/C++/Rust): [references/patterns-memory-safety.md](references/patterns-memory-safety.md)
-   - CI/CD and workflows: [references/patterns-ci-cd.md](references/patterns-ci-cd.md)
+   - CI/CD, workflows and package supply chain (`.github/`, lifecycle scripts, `.npmrc` / `pip.conf` / registry config): [references/patterns-ci-cd.md](references/patterns-ci-cd.md)
    - Resource exhaustion: [references/patterns-resource-exhaustion.md](references/patterns-resource-exhaustion.md)
    - Kubernetes and cloud-native: [references/patterns-kubernetes.md](references/patterns-kubernetes.md)
    - Container and IaC (Dockerfile, Helm, Terraform): [references/patterns-container.md](references/patterns-container.md)
@@ -117,7 +117,7 @@ A finding that matches any rule is FALSE POSITIVE (drop it, or downgrade to Info
 | [references/patterns-web.md](references/patterns-web.md) | Sinks and dangerous APIs for injection, XSS, SSRF, deserialization, secrets, crypto, file upload, and general web bugs per language. |
 | [references/patterns-access-control.md](references/patterns-access-control.md) | Patterns for authentication, authorization, CSRF, CORS, JWT, and session issues per language and framework. |
 | [references/patterns-memory-safety.md](references/patterns-memory-safety.md) | Buffer overflow, OOB read/write, use-after-free, integer overflow, format string patterns for C/C++, and Rust unsafe patterns. |
-| [references/patterns-ci-cd.md](references/patterns-ci-cd.md) | GitHub Actions injection, permission abuse, artifact poisoning, unsafe triggers, shell script issues. |
+| [references/patterns-ci-cd.md](references/patterns-ci-cd.md) | GitHub Actions injection, permission abuse, artifact and cache poisoning, unsafe triggers, OIDC tokens, shell script issues, package fetching, dependency confusion. |
 | [references/patterns-resource-exhaustion.md](references/patterns-resource-exhaustion.md) | ReDoS, unbounded pagination, upload size, GraphQL depth, and other resource exhaustion patterns. |
 | [references/patterns-kubernetes.md](references/patterns-kubernetes.md) | Kubernetes RBAC misconfiguration, pod security, network exposure, unsafe volume mounts, cross-namespace access, cloud metadata SSRF. |
 | [references/patterns-container.md](references/patterns-container.md) | Dockerfile security, Helm chart misconfiguration, image pinning, Terraform/HCL insecure defaults. |
@@ -144,7 +144,7 @@ A finding that matches any rule is FALSE POSITIVE (drop it, or downgrade to Info
 
 **Data and secrets:** Hardcoded secrets, sensitive data exposure, JWT/session issues, weak crypto.
 
-**Infrastructure:** Security misconfiguration, insecure file upload, resource exhaustion (incl. ReDoS), vulnerable components, software/data integrity, GraphQL overexposure.
+**Infrastructure:** Security misconfiguration, insecure file upload, resource exhaustion (incl. ReDoS), vulnerable components, software/data integrity, dependency confusion, GraphQL overexposure.
 
 **JS/TS specific:** Prototype pollution.
 
